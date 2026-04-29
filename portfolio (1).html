@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henrique Korman — Content Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --ink: #12233A;
+    --gold: #C8963E;
+    --gold-light: #E8B96A;
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --muted: #8A9BB0;
+    --accent-red: #C0392B;
+    --accent-blue: #1A6B9A;
+    --border: rgba(200,150,62,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,150,62,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -2px;
+    color: var(--warm-white);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 40px;
+    max-width: 520px;
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 70px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 100px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--warm-white);
+    line-height: 1.1;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 24px;
+  }
+
+  /* ACCOUNT BLOCK */
+  .account-block {
+    margin-bottom: 80px;
+  }
+
+  .account-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .account-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .account-icon.personal { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+  .account-icon.pardes { background: linear-gradient(135deg, #0052A5, #1A9B6C); }
+
+  .account-handle {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .account-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* POSTS GRID */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .post-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .post-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,150,62,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .post-visual {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.4;
+  }
+
+  .post-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: brightness(0.7);
+    z-index: 0;
+  }
+
+  .post-visual-text {
+    position: relative;
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: white;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+
+  /* Distinct backgrounds per post */
+  .bg-civic-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .bg-civic-2 { background: linear-gradient(135deg, #2d1515 0%, #7b1818 100%); }
+  .bg-civic-3 { background: linear-gradient(135deg, #0d2137 0%, #1a5276 100%); }
+  .bg-civic-4 { background: linear-gradient(135deg, #1a0d2e 0%, #6a1b9a 100%); }
+  .bg-civic-5 { background: linear-gradient(135deg, #0d2b12 0%, #1b5e20 100%); }
+  .bg-civic-6 { background: linear-gradient(135deg, #2d1f0d 0%, #8d4e00 100%); }
+  .bg-jewish-1 { background: linear-gradient(135deg, #0a2040 0%, #0d3b6e 100%); }
+  .bg-jewish-2 { background: linear-gradient(135deg, #1a2a1a 0%, #2e7d32 100%); }
+  .bg-jewish-3 { background: linear-gradient(135deg, #2a1f0d 0%, #6d4c00 100%); }
+  .bg-jewish-4 { background: linear-gradient(135deg, #1a1015 0%, #880e4f 100%); }
+  .bg-jewish-5 { background: linear-gradient(135deg, #0d1a2a 0%, #1565c0 100%); }
+  .bg-jewish-6 { background: linear-gradient(135deg, #201515 0%, #c62828 100%); }
+
+  .post-body {
+    padding: 18px 20px 20px;
+  }
+
+  .post-topic {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .post-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--warm-white);
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .post-views {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .post-views-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1;
+  }
+
+  .post-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tag-advocacy { background: rgba(200,150,62,0.12); color: var(--gold); border: 1px solid rgba(200,150,62,0.25); }
+  .tag-education { background: rgba(26,107,154,0.15); color: #5DADE2; border: 1px solid rgba(93,173,226,0.25); }
+  .tag-antisemitism { background: rgba(192,57,43,0.12); color: #E74C3C; border: 1px solid rgba(231,76,60,0.2); }
+  .tag-politics { background: rgba(142,68,173,0.12); color: #BB8FCE; border: 1px solid rgba(187,143,206,0.2); }
+  .tag-community { background: rgba(39,174,96,0.12); color: #58D68D; border: 1px solid rgba(88,214,141,0.2); }
+  .tag-storytelling { background: rgba(241,196,15,0.10); color: #F4D03F; border: 1px solid rgba(244,208,63,0.2); }
+
+  /* SKILLS / CAPABILITIES */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .skill-item {
+    padding: 36px 32px;
+    background: rgba(255,255,255,0.02);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .skill-item:hover { background: rgba(200,150,62,0.05); }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--warm-white);
+    margin-bottom: 8px;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TOTAL REACH BANNER */
+  .reach-banner {
+    margin: 0 60px;
+    padding: 60px 80px;
+    background: linear-gradient(135deg, rgba(200,150,62,0.08) 0%, rgba(26,107,154,0.08) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .reach-left {}
+  .reach-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .reach-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 8vw, 100px);
+    font-weight: 900;
+    color: var(--warm-white);
+    line-height: 1;
+  }
+
+  .reach-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  .reach-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .reach-pill {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+  }
+
+  .pill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: #5DADE2; }
+
+  .pill-text { font-size: 14px; color: var(--cream); }
+  .pill-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--gold);
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .footer-contact {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 28px; }
+    .section { padding: 70px 28px; }
+    .reach-banner { margin: 0 28px; padding: 40px 28px; }
+    .hero-stats { gap: 36px; flex-wrap: wrap; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 40px 28px; }
+    .posts-grid { grid-template-columns: 1fr 1fr; }
+    .scroll-hint { left: 28px; }
+  }
+
+  @media (max-width: 500px) {
+    .posts-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .section-header { flex-wrap: wrap; }
+    .section-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Content Portfolio — Social Media</div>
+  <h1 class="hero-name">
+    Henrique<br>
+    <span>Korman</span>
+  </h1>
+  <p class="hero-sub">
+    Jewish educator, civic communicator, and content strategist. Creating content that moves communities — from Brazilian politics to Jewish learning — with hundreds of thousands of views across platforms.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">250K+</div>
+      <div class="stat-label">Total Views</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Channels</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">27K</div>
+      <div class="stat-label">Top Post</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- REACH BANNER -->
+<div class="reach-banner reveal">
+  <div class="reach-left">
+    <div class="reach-label">Combined Organic Reach</div>
+    <div class="reach-number">250K+</div>
+    <div class="reach-sub">views across all posts — 100% organic, zero paid promotion</div>
+  </div>
+  <div class="reach-pills">
+    <div class="reach-pill">
+      <div class="pill-dot dot-gold"></div>
+      <div class="pill-text">@henriquekorman — Civic & Jewish Advocacy</div>
+      <div class="pill-num">~180K</div>
+    </div>
+    <div class="reach-pill">
+      <div class="pill-dot dot-blue"></div>
+      <div class="pill-text">@pardesinstitute — Jewish Education</div>
+      <div class="pill-num">~40K+</div>
+    </div>
+    <div class="reach-pill">
+      <div class="pill-dot" style="background:#58D68D"></div>
+      <div class="pill-text">Top performing post</div>
+      <div class="pill-num">27.2K views</div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONAL ACCOUNT -->
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">01</div>
+    <h2 class="section-title">@henriquekorman</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="account-block">
+    <div class="account-header reveal">
+      <div class="account-icon personal">📱</div>
+      <div>
+        <div class="account-handle">@henriquekorman</div>
+        <div class="account-desc">Civic engagement, Brazilian Jewish community, Israel & antisemitism — in Portuguese</div>
+      </div>
+    </div>
+
+    <div class="posts-grid">
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-5">
+          <div class="post-visual-text">"Memória das vítimas do terrorismo em Israel"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Antisemitism · Memory</div>
+          <div class="post-title">Memorial installation for Israeli terror victims — visual coverage that resonated across the Brazilian Jewish community</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">27.2K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-antisemitism">Antisemitism</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-1">
+          <div class="post-visual-text">"O Galeão está lotado! Por que só agora?"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Current Events · Israel</div>
+          <div class="post-title">Viral coverage of Brazilians being evacuated from Israel/Gaza — timely and shareable news commentary</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">18.2K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-advocacy">Breaking News</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-2">
+          <div class="post-visual-text">"Lula passa pano para o Hamas"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Advocacy · Politics</div>
+          <div class="post-title">Sharp political commentary on Brazilian government's stance toward Hamas — held leaders accountable</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">19.3K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-politics">Politics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-3">
+          <div class="post-visual-text">"Hamas olê olê olê" — manifestantes em São Paulo</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Civic · Documentation</div>
+          <div class="post-title">On-the-ground documentation of pro-Hamas chants at a São Paulo protest — civic reporting</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">10.1K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-antisemitism">Documentation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-6">
+          <div class="post-visual-text">"Boicote a empresas de judeus" — CONIB repudia declaração antissemita</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Antisemitism · Advocacy</div>
+          <div class="post-title">Covered antisemitic call for boycott of "Jewish businesses" and institutional response from CONIB</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">7.6K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-antisemitism">Antisemitism</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-civic-4">
+          <div class="post-visual-text">"Lula e Paes juntos em 2024?"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Brazilian Politics</div>
+          <div class="post-title">Analysis of Rio de Janeiro political dynamics and electoral coalitions — community civic education</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">11K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-politics">Elections</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARDES ACCOUNT -->
+  <div class="section-header reveal" style="margin-top: 80px;">
+    <div class="section-tag">02</div>
+    <h2 class="section-title">@pardesinstitute</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="account-block">
+    <div class="account-header reveal">
+      <div class="account-icon pardes">🕍</div>
+      <div>
+        <div class="account-handle">@pardesinstitute</div>
+        <div class="account-desc">Jewish learning culture, student life, Torah study — relatable storytelling for a global audience</div>
+      </div>
+    </div>
+
+    <div class="posts-grid">
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-1">
+          <div class="post-visual-text">"Me after spending 8 hours in a quiet tech-free library with ancient books"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Jewish Learning · Humor</div>
+          <div class="post-title">Relatable reel on the Pardes study experience — blending contemplative depth with modern humor</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">8.0K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-storytelling">Storytelling</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-2">
+          <div class="post-visual-text">"Just 100 Jews of every background coming together under one roof to *learn*"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Community · Mission</div>
+          <div class="post-title">Mission-driven content showcasing Pardes's pluralistic community — institution's core message made human</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">5.7K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-community">Community</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-5">
+          <div class="post-visual-text">"POV: your emergency contact is your Havruta"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Student Life · Humor</div>
+          <div class="post-title">Viral-style reel on chavruta study bonds — playful content that humanizes Jewish learning for new audiences</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">5.3K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-education">Education</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-3">
+          <div class="post-visual-text">"Yall this escape room is so hard I don't think I'll ever leave"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Brand Voice · Humor</div>
+          <div class="post-title">Creative framing of the Beit Midrash as an "escape room" — memorable brand storytelling that drove shares</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">5.2K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-storytelling">Brand Voice</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-4">
+          <div class="post-visual-text">"This and learning Torah for 8 hrs a day"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Lifestyle · Engagement</div>
+          <div class="post-title">Authentic slice-of-life content capturing the intensity and joy of full-time Torah study</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">4.4K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-education">Education</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card reveal">
+        <div class="post-visual bg-jewish-6">
+          <div class="post-visual-text">"When none of you got the Rashi but it's snack time"</div>
+        </div>
+        <div class="post-body">
+          <div class="post-topic">Humor · Jewish Literacy</div>
+          <div class="post-title">Rashi-reference reel that assumed Jewish literacy while staying accessible — content that rewards the engaged viewer</div>
+          <div class="post-footer">
+            <div>
+              <div class="post-views">6.5K</div>
+              <div class="post-views-label">views</div>
+            </div>
+            <div class="post-tag tag-community">Community</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CAPABILITIES -->
+  <div class="section-header reveal" style="margin-top: 80px;">
+    <div class="section-tag">03</div>
+    <h2 class="section-title">What I Bring</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid reveal">
+    <div class="skill-item">
+      <span class="skill-icon">✍️</span>
+      <div class="skill-name">Mission-Driven Writing</div>
+      <div class="skill-desc">Translating complex policy, theology, and civic topics into clear, compelling content that moves audiences to action.</div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">📱</span>
+      <div class="skill-name">Social Media Strategy</div>
+      <div class="skill-desc">Content scheduling, feed consistency, brand voice management — organic growth across two distinct audiences and languages.</div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🏛️</span>
+      <div class="skill-name">Jewish Communal Fluency</div>
+      <div class="skill-desc">Deep insider knowledge of the New York and Brazilian Jewish landscape — knows the community, the language, the stakes.</div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🗳️</span>
+      <div class="skill-name">Civic Mobilization</div>
+      <div class="skill-desc">Four years in a political office driving community engagement, youth training programs, and advocacy communications.</div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-name">Multilingual Reach</div>
+      <div class="skill-desc">Creates content in Portuguese, English, and Hebrew — serving diverse communities without losing voice or nuance.</div>
+    </div>
+    <div class="skill-item">
+      <span class="skill-icon">🎯</span>
+      <div class="skill-name">Audience Engagement</div>
+      <div class="skill-desc">Proven track record of organic virality — posts regularly reaching 10K–27K views with zero paid promotion.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Henrique Korman</div>
+  <div class="footer-contact">kormanhenrique@gmail.com · New York, NY</div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
